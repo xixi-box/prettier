@@ -230,6 +230,9 @@ function canDecoratorExpressionUnparenthesized(node) {
 
   return (
     isDecoratorMemberExpression(node) ||
+    // `@foo<T>`
+    (node.type === "TSInstantiationExpression" &&
+      isDecoratorMemberExpression(node.expression)) ||
     (isCallExpression(node) &&
       // @ts-expect-error -- doesn't exists on `CallExpression`
       !node.optional &&

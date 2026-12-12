@@ -105,6 +105,63 @@ class Greeter {
 ================================================================================
 `;
 
+exports[`generic-decorator.ts format 1`] = `
+====================================options=====================================
+parsers: ["typescript"]
+                                                      printWidth: 80 (default) |
+=====================================input======================================
+function GenericDecorator<_T>(
+  _target: any,
+  _key: string,
+  descriptor: PropertyDescriptor,
+) {
+  return descriptor;
+}
+
+export class SomeClass {
+  @GenericDecorator<"test">
+  public someFunction() {
+    return 42;
+  }
+}
+
+@(GenericDecorator.Nested<"class">)
+class AnotherClass {}
+
+=====================================output=====================================
+function GenericDecorator<_T>(
+  _target: any,
+  _key: string,
+  descriptor: PropertyDescriptor,
+) {
+  return descriptor;
+}
+
+export class SomeClass {
+  @GenericDecorator<"test">
+  public someFunction() {
+    return 42;
+  }
+}
+
+@GenericDecorator.Nested<"class">
+class AnotherClass {}
+
+================================================================================
+`;
+
+exports[`generic-decorator.ts format[babel-ts] 1`] = `
+"Unexpected token, expected "(" (11:3)
+   9 | export class SomeClass {
+  10 |   @GenericDecorator<"test">
+> 11 |   public someFunction() {
+     |   ^
+  12 |     return 42;
+  13 |   }
+  14 | }
+Cause: Unexpected token, expected "(" (11:2)"
+`;
+
 exports[`method-decorator.ts format 1`] = `
 ====================================options=====================================
 parsers: ["typescript"]
